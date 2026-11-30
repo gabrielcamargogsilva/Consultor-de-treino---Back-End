@@ -1,21 +1,48 @@
 {
   "fontes": [
     {
+      "document_id": "doc-condicionamento-001",
       "categoria": "condicionamento",
-      "arquivo": "documentos/condicionamento/Guia-de-Exercicios.pdf"
+      "arquivo": "documentos/condicionamento/Guia-de-Exercicios.pdf",
+      "titulo": "Guia de Exercícios",
+      "autor": null,
+      "ano": null,
+      "doi": null,
+      "tipo_documento": "guia",
+      "tipo_estudo": null
     },
     {
+      "document_id": "doc-forca-001",
       "categoria": "forca",
-      "arquivo": "documentos/forca/Exercicios no treinamentos.pdf"
+      "arquivo": "documentos/forca/Exercicios no treinamentos.pdf",
+      "titulo": "Exercícios no Treinamento",
+      "autor": null,
+      "ano": null,
+      "doi": null,
+      "tipo_documento": "guia",
+      "tipo_estudo": null
     },
     {
+      "document_id": "doc-hipertrofia-001",
       "categoria": "hipertrofia",
-      "arquivo": "documentos/hipertrofia/Guia dos Movimentos de Musculação PDF.pdf"
+      "arquivo": "documentos/hipertrofia/Guia dos Movimentos de Musculação PDF.pdf",
+      "titulo": "Guia dos Movimentos de Musculação",
+      "autor": null,
+      "ano": null,
+      "doi": null,
+      "tipo_documento": "guia",
+      "tipo_estudo": null
     },
     {
+      "document_id": "doc-recuperacao-001",
       "categoria": "recuperacao",
-      "arquivo": "documentos/recuperacao/guia_pilates.pdf"
+      "arquivo": "documentos/recuperacao/guia_pilates.pdf",
+      "titulo": "Guia de Pilates",
+      "autor": null,
+      "ano": null,
+      "doi": null,
+      "tipo_documento": "guia",
+      "tipo_estudo": null
     }
-
   ]
 }
