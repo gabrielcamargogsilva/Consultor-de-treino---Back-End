@@ -18,10 +18,13 @@ Esta é a **API REST** responsável por gerar planos de treino personalizados co
 
 ## Funcionalidades
 - Geração de planos de treino personalizados usando IA
+- Recuperação de evidências técnicas para contextualizar a geração dos treinos
+- Referências rastreáveis às fontes recuperadas, sem aceitar bibliografia criada pela IA
 - Retorno estruturado em formato JSON:
   - Plano de treino em Markdown
   - Avisos importantes
   - Sugestões adicionais
+  - Fontes consultadas
 - Validação de dados da requisição
 - Tratamento de erros com mensagens claras
 - Suporte a CORS para integração com aplicações front-end
@@ -75,13 +78,28 @@ Retorna uma mensagem simples de verificação:
 {
   "plano_markdown": "...conteúdo em markdown...",
   "avisos_importantes": ["Evite treinar com dor", "Hidrate-se durante os treinos"],
-  "sugestoes_adicionais": "Durma bem, alimente-se corretamente, respeite os dias de descanso."
+  "sugestoes_adicionais": "Durma bem, alimente-se corretamente, respeite os dias de descanso.",
+  "fontes_consultadas": [
+    {
+      "evidence_id": "E1",
+      "document_id": "doc-hipertrofia-001",
+      "chunk_id": "doc-hipertrofia-001::chunk-0000",
+      "titulo": "Guia dos Movimentos de Musculação",
+      "autor": null,
+      "ano": null,
+      "doi": null,
+      "categoria": "hipertrofia",
+      "pagina": 12,
+      "source": "documentos/hipertrofia/Guia.pdf"
+    }
+  ]
 }
 ```
 
 **Códigos de Resposta:**
 - `200 OK`: Treino gerado com sucesso
 - `400 Bad Request`: Dados incompletos ou inválidos
+- `503 Service Unavailable`: Banco vetorial ou recuperação semântica indisponível
 - `500 Internal Server Error`: Erro interno ao processar o plano
 
 ## Como Rodar o Projeto
@@ -129,7 +147,15 @@ Coloque os documentos em `data/documentos/<categoria>/` e configure `GOOGLE_API_
 python -m services.ingestao_documentos
 ```
 
-O banco vetorial será salvo em `chroma_db_treinai/`. Para consultar trechos relevantes pelo código, use `buscar_contexto_exercicios` em `services.busca_semantica`; esse serviço ainda não está conectado a uma rota HTTP.
+O banco vetorial será salvo em `chroma_db_treinai/`. A recuperação semântica é integrada à rota `POST /gerar_treino`; a função legada `buscar_contexto_exercicios` também continua disponível para consultas diretas.
+
+### Recuperação de evidências na geração
+
+A rota `POST /gerar_treino` recupera até três evidências antes de chamar o Gemini. A consulta semântica considera o objetivo, as especificações adicionais e as restrições físicas, sem filtrar previamente por categoria. Nível e equipamentos continuam sendo enviados ao Gemini para orientar a montagem do treino, mas não restringem a recuperação.
+
+O Gemini recebe os trechos em uma seção delimitada como dados de referência não confiáveis. Ele pode indicar os IDs temporários das evidências utilizadas (`E1`, `E2`, ...); a API resolve esses IDs exclusivamente contra os resultados da mesma busca e constrói `fontes_consultadas` com os metadados originais. IDs inexistentes são descartados e registrados no log. Os IDs `E1`, `E2`, ... são locais à requisição e não substituem os `chunk_id` permanentes.
+
+Se a busca funcionar, mas não encontrar trechos relevantes, a geração continua com uma instrução explícita de que não há evidências recuperadas e a resposta contém `"fontes_consultadas": []`. Se o diretório do banco não existir ou a recuperação falhar, a API não chama o Gemini e responde com HTTP `503` e o código `recuperacao_indisponivel`. Portanto, execute a ingestão antes de usar a rota.
 
 ## Autor
 - **Gabriel Camargo Gonçalves Silva**  
