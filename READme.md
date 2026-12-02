@@ -127,6 +127,11 @@ Retorna uma mensagem simples de verificação:
    pip install -r requirements.txt
    ```
 
+   Para executar os testes ou processar os PDFs do catálogo, instale também as dependências de desenvolvimento:
+   ```bash
+   pip install -r requirements-dev.txt
+   ```
+
 4. **Crie um arquivo `.env` e adicione sua chave da API:**
    ```
    GOOGLE_API_KEY=sua-chave-aqui
