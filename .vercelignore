@@ -1,0 +1,11 @@
+.github/
+.pytest_cache/
+.venv/
+__pycache__/
+data/documentos/
+data/evaluation/
+docs/
+requirements-dev.txt
+tests/
+READme.md
+AGENTS.md
