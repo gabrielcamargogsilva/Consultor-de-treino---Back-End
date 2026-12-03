@@ -1,0 +1,111 @@
+{
+  "dataset_id": "rag-ground-truth-v1",
+  "version": 1,
+  "labeling_unit": "document",
+  "cases": [
+    {
+      "case_id": "positive-strength-exercise-order",
+      "query_type": "positive",
+      "query": "No treinamento de força, o que o artigo discute sobre ordenar exercícios multiarticulares e uniarticulares e priorizar grupos musculares maiores?",
+      "expected_document_ids": [
+        "doc-forca-001"
+      ],
+      "evidence_basis": [
+        {
+          "document_id": "doc-forca-001",
+          "pdf_pages": [
+            4,
+            11
+          ],
+          "note": "A página 4 discute a efetividade dos exercícios uni e multiarticulares e a ordem por grupos musculares; a página 11 relaciona a sequência dos exercícios ao desempenho observado."
+        }
+      ],
+      "label_rationale": "O artigo trata diretamente da ordem dos exercícios como fator de intensidade no treinamento de força."
+    },
+    {
+      "case_id": "positive-quadriceps-exercises",
+      "query_type": "positive",
+      "query": "Quais exercícios e cuidados para quadríceps aparecem no guia, incluindo agachamento, leg press, avanço e extensão de perna?",
+      "expected_document_ids": [
+        "doc-hipertrofia-001"
+      ],
+      "evidence_basis": [
+        {
+          "document_id": "doc-hipertrofia-001",
+          "pdf_pages": [
+            23,
+            24
+          ],
+          "note": "O capítulo sobre quadríceps enumera exercícios principais na página 23; a página 24 descreve avanços e extensão de perna, incluindo cautela sobre sobrecarga no joelho."
+        }
+      ],
+      "label_rationale": "As páginas citadas abordam diretamente seleção e execução de exercícios para quadríceps."
+    },
+    {
+      "case_id": "contextualized-four-day-quadriceps-plan",
+      "query_type": "contextualized",
+      "query": "Estou organizando uma rotina de academia em quatro dias com foco em quadríceps. Quais materiais do catálogo mostram uma divisão de quatro dias e exercícios ou cuidados específicos para quadríceps?",
+      "expected_document_ids": [
+        "doc-condicionamento-001",
+        "doc-hipertrofia-001"
+      ],
+      "evidence_basis": [
+        {
+          "document_id": "doc-condicionamento-001",
+          "pdf_pages": [
+            14,
+            17
+          ],
+          "note": "A página 14 apresenta uma divisão de treino em quatro dias; a página 17 mostra uma sessão para pernas e glúteos."
+        },
+        {
+          "document_id": "doc-hipertrofia-001",
+          "pdf_pages": [
+            23,
+            24
+          ],
+          "note": "As páginas 23 e 24 abordam exercícios para quadríceps e incluem observação sobre sobrecarga no joelho."
+        }
+      ],
+      "label_rationale": "A consulta combina a organização semanal mostrada em um guia com a seleção e os cuidados de exercícios para quadríceps descritos em outro."
+    },
+    {
+      "case_id": "contextualized-pilates-chronic-low-back-pain",
+      "query_type": "contextualized",
+      "query": "Ao consultar material terapêutico sobre lombalgia crônica, quais princípios de respiração e alinhamento e quais exemplos de exercícios baseados em Pilates o guia apresenta?",
+      "expected_document_ids": [
+        "doc-recuperacao-001"
+      ],
+      "evidence_basis": [
+        {
+          "document_id": "doc-recuperacao-001",
+          "pdf_pages": [
+            4,
+            8,
+            9,
+            14,
+            20
+          ],
+          "note": "A página 4 descreve o escopo do guia para lombalgia crônica; as páginas 8 e 9 apresentam princípios e contexto terapêutico; as páginas 14 e 20 descrevem exercícios."
+        }
+      ],
+      "label_rationale": "O próprio título e o conteúdo do guia tratam de exercícios terapêuticos baseados em Pilates para lombalgia crônica."
+    },
+    {
+      "case_id": "negative-creatine-supplement-dosage",
+      "query_type": "negative",
+      "query": "Qual protocolo de suplementação de creatina e dose diária recomendada são apresentados nos documentos do catálogo?",
+      "expected_document_ids": [],
+      "evidence_basis": [
+        {
+          "document_id": "doc-condicionamento-001",
+          "pdf_pages": [
+            63
+          ],
+          "note": "A página menciona creatina como componente da carne vermelha, mas não recomenda suplementação nem informa dose."
+        }
+      ],
+      "label_rationale": "A menção lexical a creatina não sustenta uma resposta sobre protocolo ou dose de suplemento; os documentos revisados não fornecem essa recomendação."
+    }
+  ]
+}
